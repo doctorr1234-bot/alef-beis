@@ -56,7 +56,7 @@
   }
   .big .em { font-size: min(10vmin, 80px); line-height: 1.1; }
   .big:active { transform: translateY(7px); box-shadow: 0 2px 0 rgba(0,0,0,.22); }
-  .b7 { background: #d6336c; }
+  .b7 { background: #d6336c; } .b8 { background: #f77f00; }
   .b1 { background: #ff6b6b; } .b2 { background: #8338ec; } .b3 { background: #06b77c; } .b4 { background: #ff9f1c; } .b5 { background: #1d6fd6; } .b6 { background: #8a4f24; }
   .homebar { position: absolute; top: max(14px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)); right: max(14px, env(safe-area-inset-right)); display: flex; justify-content: space-between; }
   .parentbtn { background: rgba(255,255,255,.75); border-radius: 30px; padding: 10px 16px; font-size: 16px; }
@@ -75,6 +75,34 @@
   .tile { aspect-ratio: 1; border-radius: 18px; color: #fff; font-size: 40px; box-shadow: 0 5px 0 rgba(0,0,0,.2); display: grid; place-items: center; }
   .tile:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,.2); }
   .tile.sel { outline: 5px solid #fff; }
+
+  /* basketball */
+  #hoops { background: linear-gradient(180deg, #5ec8ff 0, #a8e6ff 10%, #e0a96d 10%, #c98b4a 100%); }
+  #hoops .prompt { margin-top: 1vh; }
+  .court { position: relative; flex: 1 1 auto; width: 100%; max-width: 900px; min-height: 0; touch-action: none; }
+  .court::before { content: ''; position: absolute; left: 12%; right: 12%; bottom: -10%; height: 55%; border: 5px solid rgba(255,255,255,.55); border-radius: 50% 50% 0 0; }
+  .hooprow { position: absolute; left: 0; right: 0; top: 2%; display: flex; justify-content: space-around; }
+  .hoop { width: 26vmin; max-width: 30vw; display: flex; flex-direction: column; align-items: center; background: none; }
+  .board { width: 100%; aspect-ratio: 1.35; background: #fff; border: .9vmin solid #e5383b; border-radius: 2vmin; display: grid; place-items: center; font-size: 15vmin; color: #2b2350; box-shadow: 0 6px 0 rgba(0,0,0,.18); }
+  .rim { width: 62%; height: 1.6vmin; min-height: 6px; background: #ff6b00; border-radius: 1vmin; margin-top: -1vmin; position: relative; z-index: 2; }
+  .net { width: 54%; height: 8vmin; background: repeating-linear-gradient(60deg, transparent 0 7px, rgba(255,255,255,.9) 7px 9px), repeating-linear-gradient(-60deg, transparent 0 7px, rgba(255,255,255,.9) 7px 9px); clip-path: polygon(0 0, 100% 0, 82% 100%, 18% 100%); transform-origin: top; }
+  .hoop.swish .net { animation: swish .6s; }
+  @keyframes swish { 40% { transform: scaleY(1.35) scaleX(.85); } }
+  .hoop.miss .board { animation: shake .45s; }
+  .hoop.show .board { border-color: #06b77c; box-shadow: 0 0 0 1.2vmin #ffd60a; }
+  #hbBall { position: absolute; left: 50%; bottom: 4%; width: 17vmin; height: 17vmin; margin-left: -8.5vmin; font-size: 15vmin; line-height: 17vmin; text-align: center; z-index: 6; cursor: grab; filter: drop-shadow(0 6px 4px rgba(0,0,0,.25)); }
+  #hbBall.ready { animation: dribble .9s ease-in-out infinite; }
+  @keyframes dribble { 50% { transform: translateY(-2.5vmin); } }
+  #hbBuddy { position: absolute; left: 4%; bottom: 3%; font-size: 15vmin; line-height: 1; transition: left .5s; z-index: 5; }
+  #hbBuddy.jump { animation: buddy 1s; }
+  .bball { position: absolute; left: 0; top: 0; font-size: 10vmin; line-height: 1; z-index: 6; pointer-events: none; filter: drop-shadow(0 4px 3px rgba(0,0,0,.25)); }
+  @keyframes buddy { 30% { transform: translateY(-6vmin) rotate(-10deg); } 60% { transform: translateY(-2vmin) rotate(8deg); } }
+  .hint { position: absolute; left: 50%; bottom: 23vmin; transform: translateX(-50%); color: #fff; font-weight: 700; font-size: max(14px, 2.6vmin); text-shadow: 0 2px 0 rgba(0,0,0,.3); pointer-events: none; white-space: nowrap; }
+  .score2 { white-space: nowrap; } .score2 b { font-size: 1.15em; }
+  @media (max-width: 520px) { #hoops .score2 { font-size: 16px; padding: 7px 10px; } }
+  #hoops #hbCall { font-size: min(9vmin, 10vw); top: 45%; white-space: nowrap; }
+  @media (orientation: portrait) { .hoop { width: 29vw; } .board { font-size: 17vw; } .net { height: 9vw; } #hbBall { width: 22vw; height: 22vw; margin-left: -11vw; font-size: 19vw; line-height: 22vw; } #hbBuddy { font-size: 19vw; } .hint { bottom: 28vw; } }
+  @media (max-height: 480px) and (orientation: landscape) { .hoop { width: 30vmin; } .board { font-size: 16vmin; } .net { height: 6vmin; } #hbBall { width: 15vmin; height: 15vmin; margin-left: -7.5vmin; font-size: 13vmin; line-height: 15vmin; } #hbBuddy { font-size: 17vmin; } .hint { display: none; } #hoops .prompt { margin-top: 0; } }
 
   /* picture match */
   .picrow { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; }
@@ -148,8 +176,8 @@
   #bbOuts { font-size: 15px; letter-spacing: 0; white-space: nowrap; }
   .ball.hit { animation: fly .9s forwards cubic-bezier(.3,.6,.6,1); z-index: 6; }
   @keyframes fly { to { transform: translate(-30vw, -110vh) scale(.15) rotate(900deg); } }
-  #bbCall, #fbCall { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font-size: 13vmin; font-weight: 700; color: #ffd60a; -webkit-text-stroke: .5vmin #2b2350; paint-order: stroke fill; pointer-events: none; opacity: 0; z-index: 7; }
-  #bbCall.show, #fbCall.show { animation: callout 1.3s; }
+  #bbCall, #fbCall, #hbCall { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font-size: 13vmin; font-weight: 700; color: #ffd60a; -webkit-text-stroke: .5vmin #2b2350; paint-order: stroke fill; pointer-events: none; opacity: 0; z-index: 7; }
+  #bbCall.show, #fbCall.show, #hbCall.show { animation: callout 1.3s; }
   @keyframes callout { 0% { opacity: 0; transform: scale(.3) rotate(-8deg); } 20% { opacity: 1; transform: scale(1.15) rotate(-4deg); } 75% { opacity: 1; transform: scale(1) rotate(-4deg); } 100% { opacity: 0; transform: scale(1.3) rotate(-4deg); } }
 
   /* football */
@@ -323,6 +351,7 @@
     <button class="big b5" data-go="baseball"><span class="em">⚾</span>Baseball</button>
     <button class="big b6" data-go="football"><span class="em">🏈</span>Football</button>
     <button class="big b7" data-go="pics"><span class="em">🖼️</span>Picture Match</button>
+    <button class="big b8" data-go="hoops"><span class="em">🏀</span>Basketball</button>
   </div>
 </section>
 
@@ -367,6 +396,19 @@
   <button class="prompt" id="fbPrompt">🔊 <span id="fbText"></span></button>
   <div class="choices" id="fbPlayers"></div>
   <div id="fbCall"></div>
+</section>
+
+<!-- BASKETBALL -->
+<section id="hoops" class="screen">
+  <div class="bar"><button class="round" data-go="home">🏠</button><div class="stars score2"><span class="kidname"></span> <b id="hbMe">0</b> – <b id="hbBud">0</b> Buddy</div><div class="stars">⭐ <span class="starcount">0</span></div></div>
+  <button class="prompt" id="hbPrompt">🔊 <span id="hbText"></span></button>
+  <div class="court" id="court">
+    <div class="hooprow" id="hooprow"></div>
+    <div id="hbBuddy">⛹️‍♂️</div>
+    <div id="hbBall">🏀</div>
+    <div class="hint" id="hbHint">Flick the ball up to the right hoop!</div>
+  </div>
+  <div id="hbCall"></div>
 </section>
 
 <!-- PICTURE MATCH -->
@@ -601,7 +643,8 @@ const CLIPS = { 'Where is': 'where', 'Pop the': 'pop', 'That is': 'that', 'Try a
   'Hit the': 'hitthe', 'Hit!': 'hit', 'Home run!': 'homerun', 'Strike!': 'strike', [GOODTRY]: 'goodtry',
   'Throw it to': 'throw', 'First down!': 'firstdown', 'Touchdown!': 'touchdown', 'Incomplete!': 'incomplete', 'Turnover!': 'turnover', 'Strike three, you\'re out!': 'strikeout',
   'Hit the letter that says': 'hitsays', 'Throw it to the letter that says': 'throwsays',
-  'Which letter does it start with?': 'picstart', 'starts with': 'startswith' };
+  'Which letter does it start with?': 'picstart', 'starts with': 'startswith',
+  'Shoot it in the': 'shoot', 'Shoot it in the letter that says': 'shootsays', 'Swish!': 'swish', 'Off the rim!': 'offrim', 'Buddy scores!': 'buddy', 'Slam dunk!': 'dunk' };
 const bufs = {}, bad = {};
 let curSrc = null;
 async function loadBuf(name, data) { try { const raw = await data; bufs[name] = await ctx().decodeAudioData(raw); } catch {} }
@@ -808,6 +851,7 @@ function go(id) {
   if (id === 'find') startFind();
   if (id === 'balloons') startBalloons();
   if (id === 'pics') startPics();
+  if (id === 'hoops') startHoops();
   if (id === 'parents') drawParents();
   if (id === 'shop') { tryId = null; drawShop(); }
 }
@@ -968,6 +1012,108 @@ function choosePic(l, b) {
     say(['That is', l, 'Try again!', pWord[0]]);
   }
 }
+/* ---------- Basketball: Beat the Buddy ----------
+   Three hoops, each with a letter. He flicks the ball up toward the asked-for letter (or taps that hoop).
+   A basket is 2 points, and every third basket in a row is a slam dunk for 3. A wrong hoop bounces off the rim,
+   then Buddy (the other player) runs in and shoots into the right hoop for 2, which also shows Daniel the answer.
+   First to 10 wins.
+   Asks by name or sound like Baseball and Football (set under Parents), and uses Smart practice. */
+const HB_WIN = 10;
+let hbTarget = null, hbSnd = null, hbMe = 0, hbBud = 0, hbRun = 0, hbLock = true, hbShots = 0;
+const hbAsk = () => hbSnd ? ['Shoot it in the letter that says', { snd: hbSnd }] : ['Shoot it in the', hbTarget];
+function startHoops() { hbTarget = null; hbMe = 0; hbBud = 0; hbRun = 0; hbShots = 0; $('hbCall').classList.remove('show'); $('hbHint').style.display = ''; drawHoops(); nextShot(); }
+function drawHoops() { $('hbMe').textContent = hbMe; $('hbBud').textContent = hbBud; document.querySelectorAll('#hoops .kidname').forEach(e => e.textContent = KID); }
+function resetBall() {
+  const b = $('hbBall'); b.getAnimations().forEach(a => a.cancel()); b.style.transform = ''; b.style.opacity = ''; b.classList.add('ready');
+}
+function nextShot() {
+  newStyle(); hbLock = false;
+  const q = makeQ(hbTarget, 3); hbTarget = q.t; hbSnd = q.snd; qKind = q.snd ? 'sound' : 'name';
+  $('hbText').textContent = hbSnd ? 'Shoot it in the one that says ' + showSnd(hbSnd) + '!' : 'Shoot it in the ' + hbTarget.n + '!';
+  const row = $('hooprow'); row.innerHTML = '';
+  q.opts.forEach(l => {
+    const h = document.createElement('button'); h.className = 'hoop'; h._l = l;
+    h.innerHTML = '<div class="board heb"></div><div class="rim"></div><div class="net"></div>';
+    h.firstChild.textContent = l.h; h.firstChild.style.color = color(l);
+    h.addEventListener('click', () => shoot(h)); row.appendChild(h);
+  });
+  $('hbBuddy').style.left = '4%'; $('court').querySelectorAll('.bball').forEach(b => b.remove()); resetBall();
+  say(hbAsk());
+}
+/* where a point on the page is, relative to the ball's resting place */
+function rel(el, fx = .5, fy = .5) {
+  const b = $('hbBall'), br = b.getBoundingClientRect(), r = el.getBoundingClientRect();
+  const bx = br.left + br.width / 2 - (parseFloat(getComputedStyle(b).transform.split(',')[4]) || 0), by = br.top + br.height / 2 - (parseFloat(getComputedStyle(b).transform.split(',')[5]) || 0);
+  return [r.left + r.width * fx - bx, r.top + r.height * fy - by];
+}
+function shoot(h) {
+  if (hbLock) return; hbLock = true; hbShots++;
+  if (hbShots >= 2) $('hbHint').style.display = 'none';
+  const b = $('hbBall'), l = h._l, ok = l === hbTarget; b.classList.remove('ready'); hush();
+  const [x, y] = rel(h.querySelector('.rim'), .5, 0), peak = Math.min(y, 0) - 60;
+  tone(300, .08, 0, 'triangle', .15);
+  const fly = b.animate([{ transform: 'translate(0,0) scale(1) rotate(0)' }, { transform: `translate(${x * .55}px, ${peak}px) scale(.8) rotate(200deg)`, offset: .5 },
+    { transform: `translate(${x}px, ${y - 30}px) scale(.6) rotate(360deg)` }], { duration: 650, easing: 'ease-out', fill: 'forwards' });
+  fly.onfinish = () => ok ? basket(h, x, y) : miss(h, x, y);
+}
+function basket(h, x, y) {
+  stat(hbTarget, h._l);
+  $('hbBall').animate([{ transform: `translate(${x}px, ${y - 30}px) scale(.6)` }, { transform: `translate(${x}px, ${y + 60}px) scale(.55)`, opacity: 0 }], { duration: 450, fill: 'forwards' });
+  h.classList.add('swish'); hbRun++;
+  const dunk = hbRun % 3 === 0; hbMe = Math.min(HB_WIN, hbMe + (dunk ? 3 : 2));
+  sfxYes(); addStar(); confetti(dunk ? 34 : 12); drawHoops();
+  umpire(dunk ? 'SLAM DUNK! 🔥' : 'SWISH!', 'hbCall');
+  say(dunk ? ['Slam dunk!', GREAT] : ['Swish!', pick(['Yay!', GREAT])]);
+  later(() => { if (current !== 'hoops') return; hbMe >= HB_WIN ? finish('hoops') : nextShot(); }, dunk ? 2600 : 2000);
+}
+function miss(h, x, y) {
+  stat(hbTarget, h._l); statEnd(hbTarget); hbRun = 0;
+  const side = x > 0 ? -1 : 1, wrongL = h._l;
+  $('hbBall').animate([{ transform: `translate(${x}px, ${y - 30}px) scale(.6)` }, { transform: `translate(${x + side * 70}px, ${y - 90}px) scale(.65)`, offset: .35 },
+    { transform: `translate(${x + side * 160}px, 0px) scale(.9)`, opacity: 0 }], { duration: 800, easing: 'ease-in', fill: 'forwards' });
+  h.classList.add('miss'); tone(120, .2, 0, 'square', .12); sfxNo();
+  umpire('OFF THE RIM!', 'hbCall'); say(['Off the rim!']);
+  const right = [...$('hooprow').children].find(o => o._l === hbTarget);
+  setTimeout(() => { if (current === 'hoops') buddyShoots(right, wrongL); }, 900);
+}
+/* Buddy runs in and shoots into the right hoop */
+function buddyShoots(h, wrongL) {
+  const court = $('court'), bud = $('hbBuddy');
+  bud.style.left = '30%';
+  setTimeout(() => {
+    if (current !== 'hoops') return;
+    const cr = court.getBoundingClientRect(), br = bud.getBoundingClientRect(), rr = h.querySelector('.rim').getBoundingClientRect();
+    const ball = document.createElement('div'); ball.className = 'bball'; ball.textContent = '🏀'; court.appendChild(ball);
+    const sz = ball.getBoundingClientRect().width;
+    const x0 = br.left - cr.left + br.width * .6 - sz / 2, y0 = br.top - cr.top - sz * .3;
+    const x1 = rr.left - cr.left + rr.width / 2 - sz / 2, y1 = rr.top - cr.top - sz * .7, peak = Math.min(y0, y1) - 70;
+    bud.classList.remove('jump'); void bud.offsetWidth; bud.classList.add('jump'); tone(300, .08, 0, 'triangle', .15);
+    const fly = ball.animate([{ transform: `translate(${x0}px, ${y0}px) rotate(0)` }, { transform: `translate(${(x0 + x1) / 2}px, ${peak}px) rotate(200deg)`, offset: .5 },
+      { transform: `translate(${x1}px, ${y1}px) rotate(360deg)` }], { duration: 750, easing: 'ease-out', fill: 'forwards' });
+    fly.onfinish = () => {
+      ball.animate([{ transform: `translate(${x1}px, ${y1}px)` }, { transform: `translate(${x1}px, ${y1 + 70}px)`, opacity: 0 }], { duration: 450, fill: 'forwards' }).onfinish = () => ball.remove();
+      h.classList.add('swish', 'show'); hbBud = Math.min(HB_WIN, hbBud + 2); drawHoops();
+      umpire('BUDDY SCORES!', 'hbCall'); tone(392, .15); tone(330, .25, .12);
+      say(['Buddy scores!', 'That is', wrongL]);
+      later(() => { if (current !== 'hoops') return; hbBud >= HB_WIN ? finish('hoops', false) : nextShot(); }, 2600);
+    };
+  }, 550);
+}
+/* flick: drag the ball upward and let go; the hoop it points at is the one he shoots at */
+(() => {
+  const b = $('hbBall'); let start = null;
+  b.addEventListener('pointerdown', e => { if (hbLock) return; start = [e.clientX, e.clientY]; b.setPointerCapture(e.pointerId); e.preventDefault(); });
+  b.addEventListener('pointerup', e => {
+    if (!start || hbLock) return; const dx = e.clientX - start[0], dy = e.clientY - start[1]; start = null;
+    if (dy > -25) return;                                       // not a flick upward
+    const br = b.getBoundingClientRect(), cx = br.left + br.width / 2, hoops = [...$('hooprow').children];
+    const top = hoops[0].getBoundingClientRect().bottom, aimX = cx + dx * (br.top - top) / -dy;
+    const best = hoops.reduce((a, h) => { const r = h.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - aimX); return !a || d < a[1] ? [h, d] : a; }, null);
+    shoot(best[0]);
+  });
+  b.addEventListener('pointercancel', () => start = null);
+})();
+$('hbPrompt').addEventListener('click', () => hbTarget && !hbLock && say(hbAsk()));
 $('picPrompt').addEventListener('click', () => pWord && say([pWord[0], 'Which letter does it start with?']));
 
 /* ---------- Pop the Balloon ----------
